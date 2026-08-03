@@ -1,0 +1,43 @@
+---
+description: Перед правками сверяйся с AI Docs; фичи — по одному этапу Roadmap
+alwaysApply: true
+---
+
+# AI Docs — обязательная сверка
+
+Перед любыми правками в `harness_check_offline` читай [`AI Docs/README.md`](AI Docs/README.md) и при необходимости [`AI Docs/features/core_logic.md`](AI Docs/features/core_logic.md) / [`AI Docs/data_structures.md`](AI Docs/data_structures.md).
+
+- Не нарушай разделы **«Ограничения»** в `features/core_logic.md` и таблицу **священное / свободное** в `AI Docs/README.md`.
+- Новые фичи и доработки — **по одному этапу** из [`AI Docs/Roadmap.md`](AI Docs/Roadmap.md); не начинай соседние этапы без явной просьбы. Если очередь пуста — **не выдумывай** этапы; либо оформи этап по просьбе пользователя (режим B), либо спроси, что делать.
+- При смене поведения обновляй затронутые файлы в `AI Docs` **в том же изменении**.
+- **Roadmap ≠ CHANGELOG:** планы только в Roadmap; факты релиза только в [`CHANGELOG.md`](CHANGELOG.md). Не писать «отложено/планы» в CHANGELOG и не дублировать историю релизов в Roadmap. При закрытии этапа: запись в CHANGELOG + убрать этап из очереди Roadmap (или `[x]`).
+- Правки ядра сверки / формата отчёта: прогони `python -m pytest tests -q`; golden обновляй только осознанно.
+
+## Какую feature-doc читать
+
+| Область правок | Файл |
+|----------------|------|
+| Match, цвета, X, FROM/TO, compare | `AI Docs/features/core_logic.md` |
+| Schema BOM, TCL parser, отчёты, session | `AI Docs/data_structures.md` |
+| GUI / pipeline-обёртки | `AI Docs/features/core_logic.md` (ограничения) + код `app/` |
+
+При сомнении начни с `AI Docs/README.md`.
+
+## Священное (не менять без явной просьбы)
+
+- `harness_check/compare/wire.py` — алгоритм match
+- `harness_check/colors.py`, `utils.py` — семантика нормализации
+- `harness_check/report/formatters.py` + `tests/fixtures/golden/*` — текст отчётов как контракт
+
+## Режимы работы (не путать)
+
+- **Анализ (A):** только предложения; код и файлы НЕ менять; НЕ оформлять список идей как план реализации (CreatePlan / to-do на все идеи).
+- **Оформление (B):** только `Roadmap.md` / `features/*` / прочие AI Docs; код НЕ менять.
+- **Реализация (C):** только ОДИН утверждённый этап из `AI Docs/Roadmap.md` (или одна явно названная идея после оформления в этап).
+
+Запрещено:
+
+- Реализовывать «все идеи из анализа» / «весь план анализа» / все to-do анализа разом.
+- Считать список улучшений готовым ТЗ к коду, пока пользователь не выбрал номер и (для новых идей) этап не попал в Roadmap.
+
+Если пользователь пишет «implement the plan», а план = меню идей без одного выбранного этапа — **остановись и спроси** номер идеи / этап Roadmap. Код не начинай.

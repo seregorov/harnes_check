@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+reports/**
+!reports/.gitkeep
+tests/fixtures/golden/_run/
+*.xlsx
+!tests/fixtures/sample_bom.xlsx

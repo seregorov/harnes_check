@@ -1,0 +1,16 @@
+[project]
+name = "harness-check-offline"
+version = "5.2.2"
+description = "Offline BOM vs TCL harness check (GUI)"
+requires-python = ">=3.10"
+dependencies = [
+  "pandas>=2.0",
+  "openpyxl>=3.1",
+]
+
+[project.scripts]
+harness-check = "app.main:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
