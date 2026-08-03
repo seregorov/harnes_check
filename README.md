@@ -63,14 +63,3 @@ harness_check_offline/
   AI Docs/         — документация для безопасной доработки (агент / человек)
 ```
 
-Для агентов и доработок: см. [`AI Docs/README.md`](AI%20Docs/README.md).
-
-## Соответствие Colab
-
-| Colab | Offline |
-|-------|---------|
-| Setup + Drive | Локальные пути к файлам |
-| `step_bom()` | Загрузка BOM в окне |
-| `step_tcl()` | Загрузка TCL в окне |
-| `step_compare()` | Кнопка «Сверить» |
-| `ColabTools/reports/` | `./reports/` |
