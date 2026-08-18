@@ -5,6 +5,18 @@
 
 Baseline логики: Colab `tcl_excel` **5.2.2** (2026-07-25).
 
+## 5.2.2-offline.3 — 2026-08-18
+
+- Inbox: после скачивания `.zip` автоматически распаковывается в `проекты/_inbox/<OrdID>/<имя_архива>/` (сам архив остаётся; zip-slip отсекается)
+- `.rar` / `.7z` не распаковываются
+
+## 5.2.2-offline.2 — 2026-08-18
+
+- GUI: кнопка «Найти программу…» — поиск писем Mail.ru по OrdID и скачивание вложений в `проекты/_inbox/<OrdID>/`
+- IMAP только чтение (`EXAMINE` + `BODY.PEEK[]`), письма не помечаются `\Seen`
+- Настройки: `.env` (`MAILRU_EMAIL`, `MAILRU_APP_PASSWORD`, `IMAP_FOLDER`); fallback на `../mail_parser/.env`
+- Юнит-тесты inbox на RFC822-фикстуре (без живого IMAP)
+
 ## 5.2.2-offline.1 — 2026-08-03
 
 - Новый проект `harness_check_offline` (отдельно от Colab/Drive)

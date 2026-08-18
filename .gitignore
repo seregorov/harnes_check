@@ -8,3 +8,5 @@ reports/**
 tests/fixtures/golden/_run/
 *.xlsx
 !tests/fixtures/sample_bom.xlsx
+.env
+проекты/_inbox/

@@ -2,7 +2,7 @@
 
 Связано: [README.md](../README.md) · [data_structures.md](../data_structures.md) · [Roadmap.md](../Roadmap.md)
 
-Код: `harness_check/compare/wire.py`, `colors.py`, `utils.py`, `app/pipeline.py`, `app/gui.py`.
+Код: `harness_check/compare/wire.py`, `colors.py`, `utils.py`, `app/pipeline.py`, `app/gui.py`, `app/mail_inbox.py`, `app/inbox_dialog.py`.
 
 ---
 
@@ -60,7 +60,7 @@
 | Не делает | Комментарий |
 |-----------|-------------|
 | Не изменяет Excel / TCL / TSL | только чтение |
-| Не пишет в облако / Drive / почту | только локальный `reports/` |
+| Не пишет в облако / Drive / почту | IMAP только **чтение** (без `\Seen`); вложения — локально в `проекты/_inbox/`; `.zip` распаковывается рядом (`.rar`/`.7z` — нет) |
 | Не делает обратную сверку TCL→Excel | не реализовано |
 | Не детектит клипсы/громметы | не реализовано |
 | Не хранит историю отчётов с timestamp | файлы перезаписываются |
@@ -78,3 +78,4 @@
 - Combobox CPN: `"COL  (X=N)"` → в compare уходит чистое имя колонки.
 - «Очистить» сбрасывает сессии и поля.
 - «Открыть папку отчётов» создаёт `reports/` при отсутствии и открывает в ОС.
+- «Найти программу…» — диалог OrdID: поиск писем Mail.ru, список вложений, скачивание в `проекты/_inbox/<OrdID>/`. `.zip` распаковывается в соседнюю папку. Поле TCL **не** заполняется.

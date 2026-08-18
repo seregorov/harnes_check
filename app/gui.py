@@ -78,6 +78,9 @@ class HarnessCheckApp(ttk.Frame):
         actions.grid(row=2, column=0, sticky=tk.EW, pady=(0, 8))
         ttk.Button(actions, text="Сверить", command=self._run_compare).pack(side=tk.LEFT)
         ttk.Button(
+            actions, text="Найти программу…", command=self._open_inbox
+        ).pack(side=tk.LEFT, padx=8)
+        ttk.Button(
             actions, text="Открыть папку отчётов", command=self._open_reports
         ).pack(side=tk.LEFT, padx=8)
         ttk.Button(actions, text="Очистить", command=self._clear).pack(side=tk.LEFT)
@@ -224,6 +227,11 @@ class HarnessCheckApp(ttk.Frame):
         except Exception as exc:
             messagebox.showerror("Ошибка сверки", str(exc))
             self.status.set("Ошибка сверки")
+
+    def _open_inbox(self) -> None:
+        from app.inbox_dialog import InboxDialog
+
+        InboxDialog(self.master)
 
     def _open_reports(self) -> None:
         path = Path(self.reports_root)

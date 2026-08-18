@@ -30,7 +30,10 @@ Lean-документация текущего состояния проекта
 ## Слои
 
 ```
-app/gui.py          — Tkinter UI (выбор файлов, CPN)
+app/gui.py          — Tkinter UI (выбор файлов, CPN, «Найти программу…»)
+app/inbox_dialog.py — диалог поиска писем по OrdID
+app/mail_inbox.py   — IMAP чтение + сохранение вложений
+app/settings.py     — .env (Mail.ru)
 app/pipeline.py     — BomSession / TclSession / compare
 harness_check/      — ядро (excel, tcl, compare, colors, utils, report)
 ```
@@ -73,7 +76,7 @@ load_bom / excel.schema      load_tcl / tcl.parser
 |--------------------------------|-------------------------|
 | `harness_check/compare/wire.py` (match) | `app/gui.py` |
 | `harness_check/colors.py`, `utils.py` (семантика) | `app/pipeline.py` (обёртки без смены контракта) |
-| `harness_check/report/formatters.py` + golden-тексты | сообщения об ошибках / UX в GUI |
+| `harness_check/report/formatters.py` + golden-тексты | сообщения об ошибках / UX в GUI; `app/mail_inbox.py`, `app/inbox_dialog.py` |
 | `harness_check/excel/schema.py`, `tcl/parser.py` без фикстур/тестов | пути отчётов — только с обновлением тестов и docs |
 
 Любая правка ядра сверки: `python -m pytest tests -q`. Смена текста отчёта — осознанное обновление `tests/fixtures/golden/`.
@@ -88,7 +91,7 @@ load_bom / excel.schema      load_tcl / tcl.parser
 | Колонки BOM mode 1/2, schema | [data_structures.md](data_structures.md) → `excel/schema.py` |
 | Парсер TCL / deleted / адреса | [data_structures.md](data_structures.md) → `tcl/parser.py` |
 | Формат отчётов | [data_structures.md](data_structures.md) → `report/formatters.py` + golden |
-| GUI / pipeline | [features/core_logic.md](features/core_logic.md) → `app/gui.py`, `app/pipeline.py` |
+| GUI / pipeline / inbox | [features/core_logic.md](features/core_logic.md) → `app/gui.py`, `app/mail_inbox.py` |
 | Новая фича | [Roadmap.md](Roadmap.md) → соответствующий docs |
 
 ---
@@ -96,7 +99,7 @@ load_bom / excel.schema      load_tcl / tcl.parser
 ## Стек (кратко)
 
 - Python `>=3.10`, Windows (целевая ОС)
-- Runtime: `pandas>=2.0`, `openpyxl>=3.1`, stdlib `tkinter`
-- Offline: без сети, Colab, Drive
+- Runtime: `pandas>=2.0`, `openpyxl>=3.1`, `python-dotenv>=1.0`, stdlib `tkinter`
+- Сверка: без сети, Colab, Drive. Inbox (опционально): IMAP Mail.ru, только чтение
 - Точка входа: `python -m app.main`
 - Тесты: `python -m pytest tests -q` (нужен `pytest`)
